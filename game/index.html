@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOLT &amp; BASALT — Two-Player Arena Fighter</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="stage-frame" aria-label="VOLT and BASALT Arena">
+      <canvas id="arena-canvas" width="1280" height="720"></canvas>
+
+      <div class="top-utility">
+        <span id="mode-pill" class="mode-pill">2P VERSUS</span>
+        <button id="btn-sound" class="util-btn" type="button" aria-pressed="true" data-muted="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path d="M19 5a9 9 0 0 1 0 14"></path>
+          </svg>
+          <span class="btn-label">SFX ON</span>
+        </button>
+        <button id="btn-menu" class="util-btn is-hidden" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M3 12h18M3 6h18M3 18h18"></path>
+          </svg>
+          <span>MENU</span>
+        </button>
+      </div>
+
+      <!-- Title Screen Overlay -->
+      <div id="title-overlay" class="overlay title-overlay">
+        <header class="hero-brand">
+          <div class="hero-kicker">Skybridge Tactical Duel · Best of 3 Rounds</div>
+          <h1 class="hero-title">
+            <span class="volt-word">VOLT</span><span class="amp-word">&amp;</span><span class="basalt-word">BASALT</span>
+          </h1>
+          <p class="hero-subtitle">Distinct Reach · Frame-Tight Guard &amp; Counters · Synthesized Arcade Combat</p>
+        </header>
+
+        <div class="menu-actions">
+          <button id="btn-2p" class="action-btn action-btn-primary" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>2P VERSUS</span>
+          </button>
+          <button id="btn-cpu" class="action-btn action-btn-secondary" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <path d="M9 9h6v6H9z"></path>
+            </svg>
+            <span>1P VS CPU</span>
+          </button>
+        </div>
+
+        <div class="controls-grid" aria-label="Player Controls">
+          <div class="control-card control-card-p1">
+            <div class="control-card-header">
+              <span class="fighter-tag p1-tag">P1 · VOLTA</span>
+              <span class="fighter-role">STORM STRIKER</span>
+            </div>
+            <div class="key-rows">
+              <div class="key-item"><span>Move / Jump</span><span class="keycap">W A S D</span></div>
+              <div class="key-item"><span>Guard / Sweep</span><span class="keycap">Back / S</span></div>
+              <div class="key-item"><span>Light / Heavy</span><span class="keycap">F / G</span></div>
+              <div class="key-item"><span>Storm Surge</span><span class="keycap">H or F+G</span></div>
+            </div>
+          </div>
+
+          <div class="control-card control-card-p2">
+            <div class="control-card-header">
+              <span class="fighter-tag p2-tag">P2 · BASALT</span>
+              <span class="fighter-role">TECTONIC TITAN</span>
+            </div>
+            <div class="key-rows">
+              <div class="key-item"><span>Move / Jump</span><span class="keycap">&uarr; &larr; &darr; &rarr;</span></div>
+              <div class="key-item"><span>Guard / Stomp</span><span class="keycap">Back / &darr;</span></div>
+              <div class="key-item"><span>Light / Heavy</span><span class="keycap">K / L</span></div>
+              <div class="key-item"><span>Fault Breaker</span><span class="keycap">; or K+L</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Match Victory Overlay -->
+      <div id="victory-overlay" class="overlay victory-overlay is-hidden">
+        <div class="victory-card">
+          <div id="victory-meta" class="victory-meta">VOLTA WINS THE MATCH!</div>
+          <div class="menu-actions">
+            <button id="btn-rematch" class="action-btn action-btn-primary" type="button">REMATCH</button>
+            <button id="btn-title" class="action-btn action-btn-secondary" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Viewport Touch Controls (mobile only) -->
+    <div id="touch-controls" class="touch-controls" aria-label="Touch Controls">
+      <div class="touch-group">
+        <button class="touch-btn" type="button" data-action="left">&larr;</button>
+        <button class="touch-btn" type="button" data-action="down">GUARD</button>
+        <button class="touch-btn" type="button" data-action="up">JUMP</button>
+        <button class="touch-btn" type="button" data-action="right">&rarr;</button>
+      </div>
+      <div class="touch-group">
+        <button class="touch-btn touch-btn-accent" type="button" data-action="light">JAB</button>
+        <button class="touch-btn touch-btn-accent" type="button" data-action="heavy">HEAVY</button>
+        <button class="touch-btn touch-btn-accent" type="button" data-action="special">SURGE</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
